@@ -1,4 +1,4 @@
-# Testfälle
+# JUnit-Tests
 
 ## Media
 Name des Tests | Alle Parameter | Erwartetes Resultat
