@@ -47,6 +47,8 @@ Then | Das Media-Objekt wird gespeichert und kann über das Repository gefunden 
 
 # End-To-End Test
 <img width="211" alt="image" src="https://github.com/user-attachments/assets/bb1223ce-69b2-4302-9043-d044bcbd2c89" />
+<img width="209" alt="image" src="https://github.com/user-attachments/assets/b99d2a1c-c51b-4a6a-97d5-e2268ae29213" />
+
 
 
 
