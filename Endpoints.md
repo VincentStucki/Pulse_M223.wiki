@@ -153,7 +153,7 @@ Authorization: Bearer <JWT>
   ```
   Authorization: Bearer <dein_token>
   ```
-
+---
 
 ## Follow API
 
