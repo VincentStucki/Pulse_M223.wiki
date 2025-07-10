@@ -64,3 +64,140 @@ Löscht eine bestehende Follow-Beziehung.
 
 ```json
 ["alice", "bob", "carla"]
+
+---
+
+### 4. Liste der Benutzer, denen ein Benutzer folgt
+
+**GET** `/api/follow/users/{id}/following`
+
+#### Antwort
+
+```json
+["janet", "marco", "kevin"]
+
+---
+
+## 💬 Reaction API
+
+### 1. Reaktion auf ein Media erstellen
+
+**POST** `/api/reactions/media/{mediaId}`  
+Erstellt eine neue Reaktion (z. B. Kommentar oder Like) auf ein Media.
+
+#### 🔹 Pfad-Parameter
+
+| Name     | Typ  | Beschreibung                                                   |
+|----------|------|----------------------------------------------------------------|
+| `mediaId`  | Long | Die ID des Media-Objekts, das kommentiert oder geliked wird   |
+
+#### 🔹 Request Body Beispiel
+
+```json
+{
+  "type": "comment",
+  "content": "Tolles Bild!"
+}
+```
+
+#### 🔹 Antwort Beispiel
+
+```json
+{
+  "id": 12,
+  "type": "comment",
+  "content": "Tolles Bild!",
+  "authorName": "vincent"
+}
+```
+
+#### 🔹 Mögliche Statuscodes
+
+| Statuscode        | Bedeutung                             |
+|-------------------|----------------------------------------|
+| `200 OK`          | Reaktion wurde erfolgreich erstellt     |
+| `400 Bad Request` | Media existiert nicht oder ungültig     |
+
+---
+
+### 2. Antwort auf eine Reaktion erstellen
+
+**POST** `/api/reactions/{reactionId}/reply`  
+Antwortet auf eine bestehende Reaktion (z. B. ein verschachtelter Kommentar).
+
+#### 🔹 Pfad-Parameter
+
+| Name        | Typ  | Beschreibung                                     |
+|-------------|------|--------------------------------------------------|
+| `reactionId` | Long | Die ID der Reaktion, auf die geantwortet wird   |
+
+#### 🔹 Request Body Beispiel
+
+```json
+{
+  "type": "comment",
+  "content": "Ich stimme dir zu!"
+}
+```
+
+#### 🔹 Antwort Beispiel
+
+```json
+{
+  "id": 13,
+  "type": "comment",
+  "content": "Ich stimme dir zu!",
+  "authorName": "vincent"
+}
+```
+
+#### 🔹 Mögliche Statuscodes
+
+| Statuscode        | Bedeutung                              |
+|-------------------|-----------------------------------------|
+| `200 OK`          | Antwort erfolgreich gespeichert          |
+| `400 Bad Request` | Ungültige Parent Reaction                |
+
+---
+
+### 3. Details zu einer Reaktion holen
+
+**GET** `/api/reactions/{id}`  
+Gibt die Details einer einzelnen Reaktion zurück.
+
+#### 🔹 Pfad-Parameter
+
+| Name | Typ  | Beschreibung                       |
+|------|------|------------------------------------|
+| `id` | Long | Die ID der Reaktion, die geladen werden soll |
+
+#### 🔹 Antwort Beispiel
+
+```json
+{
+  "id": 13,
+  "type": "comment",
+  "content": "Ich stimme dir zu!",
+  "authorName": "vincent"
+}
+```
+
+#### 🔹 Mögliche Statuscodes
+
+| Statuscode      | Bedeutung                    |
+|-----------------|------------------------------|
+| `200 OK`        | Reaktion erfolgreich gefunden |
+| `404 Not Found` | Keine Reaktion mit dieser ID gefunden |
+
+---
+
+### ℹ️ Hinweise
+
+- `type` kann z. B. `"comment"` oder `"like"` sein.
+- Alle Reaktionen werden automatisch mit dem eingeloggten Benutzer (`@AuthenticationPrincipal`) verknüpft.
+- Durch Verwendung eines `ReactionDto` vermeidest du LazyLoading-Probleme beim Serialisieren.
+- Wenn du verschachtelte Reaktionen (Replies von Replies) brauchst, kann `ReactionDto` rekursiv erweitert werden.
+
+
+
+
