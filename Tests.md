@@ -2,7 +2,7 @@
 
 <html>
 <body>
-<!--StartFragment--><html><head></head><body>
+
 Name des Tests | Alle Parameter | Erwartetes Resultat
 -- | -- | --
 testFollow_success | follower (User), followedId (Long) | Neuer Follow-Eintrag wird erstellt
@@ -11,7 +11,3 @@ testFollow_alreadyExists | Follow existiert bereits | Kein Duplikat, Rückgabe: 
 testUnfollow_success | follower (User), followedId (Long) | Follow-Eintrag wird gelöscht, Rückgabe: true
 testUnfollow_notExisting | follower (User), followedId (Long) | Kein Eintrag vorhanden, Rückgabe: false
 testFollow_followedUserNotFound | follower (User), invalid ID | Rückgabe: Optional.empty()
-
-</body></html><!--EndFragment-->
-</body>
-</html>
