@@ -3,19 +3,50 @@
 
 ---
 
-## 📂 Inhalt
-
-- [Follow API](#follow-api)
-  - [1. Folge einem Benutzer](#1-folge-einem-benutzer)
-  - [2. Entfolge einen Benutzer](#2-entfolge-einen-benutzer)
-  - [3. Liste der Follower eines Benutzers](#3-liste-der-follower-eines-benutzers)
-  - [4. Liste der Benutzer, denen ein Benutzer folgt](#4-liste-der-benutzer-denen-ein-benutzer-folgt)
-- [Reaction API](#reaction-api)
-  - [1. Reaktion auf ein Media erstellen](#1-reaktion-auf-ein-media-erstellen)
-  - [2. Antwort auf eine Reaktion erstellen](#2-antwort-auf-eine-reaktion-erstellen)
-  - [3. Details zu einer Reaktion holen](#3-details-zu-einer-reaktion-holen)
+# 🚀 Endpoints
 
 ---
+
+## 📂 Inhalt
+
+- [🔐 Authentifizierung](#🔐-authentifizierung)
+  - [POST `/auth/signup`](#post-authsignup)
+  - [POST `/auth/signin`](#post-authsignin)
+- [👤 User](#👤-user)
+  - [GET `/api/users/{id}`](#get-apiusersid)
+  - [GET `/api/users/{id}/media`](#get-apiusersidmedia)
+- [📝 Media](#📝-media)
+  - [POST `/api/media`](#post-apimedia)
+  - [GET `/api/media/{id}`](#get-apimediacid)
+  - [PUT `/api/media/{id}`](#put-apimediacid)
+  - [DELETE `/api/media/{id}`](#delete-apimediacid)
+- [👤 Me](#👤-me)
+  - [GET `/api/me`](#get-apime)
+- [🤝 Follow API](#🤝-follow-api)
+  - [1. POST `/api/follow/{followedId}`](#1-post-apifollowfollowedid)
+  - [2. DELETE `/api/follow/{followedId}`](#2-delete-apifollowfollowedid)
+  - [3. GET `/api/follow/users/{id}/followers`](#3-get-apifollowusersidfollowers)
+  - [4. GET `/api/follow/users/{id}/following`](#4-get-apifollowusersidfollowing)
+- [💬 Reaction API](#💬-reaction-api)
+  - [1. POST `/api/reactions/media/{mediaId}`](#1-post-apireactionsmediamediaid)
+  - [2. POST `/api/reactions/{reactionId}/reply`](#2-post-apireactionsreactionidreply)
+  - [3. GET `/api/reactions/{id}`](#3-get-apireactionsid)
+
+---
+
+## 🔐 Authentifizierung
+
+### POST `/auth/signup`  
+Registriert einen neuen Benutzer.
+
+#### Request Body
+
+```json
+{
+  "email": "test@example.com",
+  "password": "securepassword"
+}
+
 
 ## 🔐 AUTHENTIFIZIERUNG (`/auth`)
 
