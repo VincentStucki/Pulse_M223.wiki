@@ -1,4 +1,22 @@
 # 🚀 Endpoints
+| Endpunkt-URL                                  | HTTP-Methode | Beschreibung                                                          | Benötigte Daten                                              |
+|-----------------------------------------------|--------------|-----------------------------------------------------------------------|--------------------------------------------------------------|
+| `/auth/signup`                                | POST         | Registriert einen neuen Benutzer                                      | Body: `email`, `password`                                    |
+| `/auth/signin`                                | POST         | Authentifiziert einen bestehenden Benutzer                             | Body: `email`, `password`                                    |
+| `/api/users/{id}`                             | GET          | Gibt das Profil eines Benutzers zurück                                | Pfad-Parameter: `id`                                         |
+| `/api/users/{id}/media`                       | GET          | Listet alle Medien eines bestimmten Benutzers auf                     | Pfad-Parameter: `id`                                         |
+| `/api/media`                                  | POST         | Erstellt ein neues Medium für den eingeloggten Benutzer               | Header: `Authorization: Bearer <JWT>`<br>Body: `type`, `content` |
+| `/api/media/{id}`                             | GET          | Gibt ein einzelnes Medium zurück                                      | Pfad-Parameter: `id`                                         |
+| `/api/media/{id}`                             | PUT          | Aktualisiert ein Medium (nur Ersteller)                               | Header: `Authorization: Bearer <JWT>`<br>Pfad-Parameter: `id`<br>Body: `type`, `content` |
+| `/api/media/{id}`                             | DELETE       | Löscht ein Medium (nur Ersteller)                                     | Header: `Authorization: Bearer <JWT>`<br>Pfad-Parameter: `id` |
+| `/api/me`                                     | GET          | Liefert das aktuell eingeloggte Benutzer-Profil                       | Header: `Authorization: Bearer <JWT>`                        |
+| `/api/follow/{followedId}`                    | POST         | Folgt einem anderen Benutzer                                          | Header: `Authorization: Bearer <JWT>`<br>Pfad-Parameter: `followedId` |
+| `/api/follow/{followedId}`                    | DELETE       | Entfolgt einem Benutzer                                               | Header: `Authorization: Bearer <JWT>`<br>Pfad-Parameter: `followedId` |
+| `/api/follow/users/{id}/followers`            | GET          | Listet alle Follower eines bestimmten Benutzers                        | Pfad-Parameter: `id`                                         |
+| `/api/follow/users/{id}/following`            | GET          | Listet alle Benutzer, denen ein bestimmter User folgt                  | Pfad-Parameter: `id`                                         |
+| `/api/reactions/media/{mediaId}`              | POST         | Erstellt eine Reaktion (Like/Kommentar) auf ein Media                  | Header: `Authorization: Bearer <JWT>`<br>Pfad-Parameter: `mediaId`<br>Body: `type`, `content` |
+| `/api/reactions/{reactionId}/reply`           | POST         | Erstellt eine Antwort (Threaded Comment) auf eine existierende Reaktion | Header: `Authorization: Bearer <JWT>`<br>Pfad-Parameter: `reactionId`<br>Body: `type`, `content` |
+| `/api/reactions/{id}`                         | GET          | Gibt die Details einer einzelnen Reaktion zurück                      | Pfad-Parameter: `id`                                         |
 
 ---
 
