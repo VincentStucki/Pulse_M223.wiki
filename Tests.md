@@ -1,5 +1,19 @@
 # Testfälle
 
+## Media
+Name des Tests | Alle Parameter | Erwartetes Resultat
+-- | -- | --
+testSaveMedia_success | Media, User | Media wird gespeichert mit gesetztem Creator
+testFindById_exists | mediaId | Gibt Optional<Media> zurück
+testFindById_notFound | ungültige mediaId | Gibt Optional.empty() zurück
+testDeleteMedia_success | mediaId, User (Creator) | Media wird gelöscht, Rückgabe: true
+testDeleteMedia_wrongUser | mediaId, User (nicht Creator) | Rückgabe: false, Media wird nicht gelöscht
+testUpdateMedia_success | mediaId, updatedMedia, User (Creator) | Felder werden aktualisiert und gespeichert
+testUpdateMedia_wrongUser | mediaId, updatedMedia, User (nicht Creator) | Rückgabe: Optional.empty(), keine Änderung
+testUpdateMedia_notFound | ungültige mediaId | Rückgabe: Optional.empty()
+testFindByUserId_success | userId | Gibt Liste aller Medien zurück, die zu diesem User gehören
+
+---
 
 ## Follow
 Name des Tests | Alle Parameter | Erwartetes Resultat
