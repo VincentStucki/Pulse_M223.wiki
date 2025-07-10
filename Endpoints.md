@@ -1,8 +1,3 @@
-# Endpoints
-
-
----
-
 # 🚀 Endpoints
 
 ---
@@ -46,22 +41,10 @@ Registriert einen neuen Benutzer.
   "email": "test@example.com",
   "password": "securepassword"
 }
-
-
-## 🔐 AUTHENTIFIZIERUNG (`/auth`)
-
-### POST `/auth/signup`
-Registriert einen neuen Benutzer.
-
-**Body**
-```json
-{
-  "email": "test@example.com",
-  "password": "securepassword"
-}
 ```
 
-**Response**
+#### Response
+
 ```json
 {
   "id": 1,
@@ -72,10 +55,11 @@ Registriert einen neuen Benutzer.
 
 ---
 
-### POST `/auth/signin`
-Authentifiziert den Benutzer.
+### POST `/auth/signin`  
+Authentifiziert einen bestehenden Benutzer.
 
-**Body**
+#### Request Body
+
 ```json
 {
   "email": "test@example.com",
@@ -83,7 +67,8 @@ Authentifiziert den Benutzer.
 }
 ```
 
-**Response**
+#### Response
+
 ```json
 {
   "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6...",
@@ -93,12 +78,19 @@ Authentifiziert den Benutzer.
 
 ---
 
-## 👤 USER (`/api/users`)
+## 👤 User
 
-### GET `/api/users/{id}`
+### GET `/api/users/{id}`  
 Gibt das Profil eines Benutzers zurück.
 
-**Response**
+#### Pfad-Parameter
+
+| Name | Typ  | Beschreibung                   |
+|------|------|--------------------------------|
+| id   | Long | ID des abzurufenden Benutzers  |
+
+#### Response
+
 ```json
 {
   "id": 1,
@@ -107,10 +99,19 @@ Gibt das Profil eines Benutzers zurück.
 }
 ```
 
-### GET `/api/users/{id}/media`
-Listet alle Medien eines Benutzers auf.
+---
 
-**Response**
+### GET `/api/users/{id}/media`  
+Listet alle Medien eines Benutzers.
+
+#### Pfad-Parameter
+
+| Name | Typ  | Beschreibung                   |
+|------|------|--------------------------------|
+| id   | Long | ID des Benutzers               |
+
+#### Response
+
 ```json
 [
   {
@@ -128,19 +129,20 @@ Listet alle Medien eines Benutzers auf.
 
 ---
 
-## 📝 MEDIA (`/api/media`)
-
+## 📝 Media  
 > 🔐 Authentifizierung erforderlich (JWT)
 
-### POST `/api/media`
+### POST `/api/media`  
 Erstellt ein neues Medium für den eingeloggten Benutzer.
 
-**Header**
+#### Header
+
 ```
 Authorization: Bearer <JWT>
 ```
 
-**Body**
+#### Request Body
+
 ```json
 {
   "type": "post",
@@ -148,27 +150,105 @@ Authorization: Bearer <JWT>
 }
 ```
 
-### GET `/api/media/{id}`
-Gibt ein einzelnes Medium zurück.
+#### Response (200 OK)
 
-### PUT `/api/media/{id}`
-Aktualisiert ein Medium (nur vom Ersteller erlaubt).
-
-### DELETE `/api/media/{id}`
-Löscht ein Medium (nur vom Ersteller erlaubt).
+```json
+{
+  "id": 10,
+  "type": "post",
+  "content": "This is my new post",
+  "creator": {
+    "id": 1,
+    "name": "Alice",
+    "email": "alice@example.com"
+  }
+}
+```
 
 ---
 
-## 👤 GET `/api/me`
+### GET `/api/media/{id}`  
+Gibt ein einzelnes Medium zurück.
 
-Gibt die Informationen des aktuell eingeloggten Users zurück.
+#### Pfad-Parameter
 
-**Header**
+| Name | Typ  | Beschreibung              |
+|------|------|---------------------------|
+| id   | Long | ID des Mediums            |
+
+#### Response (200 OK)
+
+```json
+{
+  "id": 5,
+  "type": "post",
+  "content": "Hello World!",
+  "creator": { ... }
+}
+```
+
+---
+
+### PUT `/api/media/{id}`  
+Aktualisiert ein Medium (nur vom Ersteller erlaubt).
+
+#### Header
+
 ```
 Authorization: Bearer <JWT>
 ```
 
-**Response**
+#### Request Body
+
+```json
+{
+  "type": "post",
+  "content": "Updated content"
+}
+```
+
+#### Response
+
+| Statuscode      | Bedeutung                                     |
+|-----------------|-----------------------------------------------|
+| `200 OK`        | Medium erfolgreich aktualisiert               |
+| `403 Forbidden` | Nicht erlaubt (nicht der Ersteller)           |
+| `404 Not Found` | Medium nicht gefunden                         |
+
+---
+
+### DELETE `/api/media/{id}`  
+Löscht ein Medium (nur vom Ersteller erlaubt).
+
+#### Header
+
+```
+Authorization: Bearer <JWT>
+```
+
+#### Response
+
+| Statuscode       | Bedeutung                           |
+|------------------|-------------------------------------|
+| `204 No Content` | Erfolgreich gelöscht                |
+| `403 Forbidden`  | Nicht erlaubt (nicht der Ersteller) |
+| `404 Not Found`  | Medium nicht gefunden               |
+
+---
+
+## 👤 Me
+
+### GET `/api/me`  
+Gibt die Informationen des aktuell eingeloggten Benutzers zurück.
+
+#### Header
+
+```
+Authorization: Bearer <JWT>
+```
+
+#### Response
+
 ```json
 {
   "id": 1,
@@ -179,44 +259,36 @@ Authorization: Bearer <JWT>
 
 ---
 
-## ℹ️ Hinweis
-- JWT Token muss in der Header-Zeile `Authorization` gesendet werden:
-  ```
-  Authorization: Bearer <dein_token>
-  ```
----
+## 🤝 Follow API
 
-## Follow API
-
-### 1. Folge einem Benutzer
-
-**POST** `/api/follow/{followedId}`  
+### 1. POST `/api/follow/{followedId}`  
 Fügt eine neue Follow-Beziehung hinzu.
 
 #### Pfad-Parameter
 
-| Name        | Typ   | Beschreibung                         |
-|-------------|--------|-------------------------------------|
-| `followedId` | `Long` | ID des Benutzers, dem gefolgt wird |
+| Name         | Typ   | Beschreibung                          |
+|--------------|-------|---------------------------------------|
+| followedId   | Long  | ID des Benutzers, dem gefolgt wird    |
 
-#### Antworten
+#### Response
 
 | Statuscode        | Bedeutung                                       |
 |-------------------|-------------------------------------------------|
-| `200 OK`          | Erfolgreich gefolgt                              |
+| `200 OK`          | Erfolgreich gefolgt                             |
 | `400 Bad Request` | Existiert nicht oder bereits gefolgt            |
-
-#### Beispiel
-
 
 ---
 
-### 2. Entfolge einen Benutzer
-
-**DELETE** `/api/follow/{followedId}`  
+### 2. DELETE `/api/follow/{followedId}`  
 Löscht eine bestehende Follow-Beziehung.
 
-#### Antworten
+#### Pfad-Parameter
+
+| Name         | Typ   | Beschreibung                         |
+|--------------|-------|--------------------------------------|
+| followedId   | Long  | ID des Benutzers, der entfolgt wird  |
+
+#### Response
 
 | Statuscode        | Bedeutung                              |
 |-------------------|----------------------------------------|
@@ -225,42 +297,52 @@ Löscht eine bestehende Follow-Beziehung.
 
 ---
 
-### 3. Liste der Follower eines Benutzers
+### 3. GET `/api/follow/users/{id}/followers`  
+Gibt alle Benutzer zurück, die dem Benutzer mit der angegebenen ID folgen.
 
-**GET** `/api/follow/users/{id}/followers`
+#### Pfad-Parameter
 
-#### Antwort
+| Name | Typ  | Beschreibung                   |
+|------|------|--------------------------------|
+| id   | Long | ID des Benutzers               |
+
+#### Response (200 OK)
 
 ```json
 ["alice", "bob", "carla"]
+```
 
 ---
 
-### 4. Liste der Benutzer, denen ein Benutzer folgt
+### 4. GET `/api/follow/users/{id}/following`  
+Gibt alle Benutzer zurück, denen der Benutzer mit der angegebenen ID folgt.
 
-**GET** `/api/follow/users/{id}/following`
+#### Pfad-Parameter
 
-#### Antwort
+| Name | Typ  | Beschreibung                   |
+|------|------|--------------------------------|
+| id   | Long | ID des Benutzers               |
+
+#### Response (200 OK)
 
 ```json
 ["janet", "marco", "kevin"]
+```
 
 ---
 
 ## 💬 Reaction API
 
-### 1. Reaktion auf ein Media erstellen
+### 1. POST `/api/reactions/media/{mediaId}`  
+Erstellt eine neue Reaktion (z. B. Kommentar oder Like) auf ein Media.
 
-**POST** `/api/reactions/media/{mediaId}`  
-Erstellt eine neue Reaktion (z. B. Kommentar oder Like) auf ein Media.
+#### Pfad-Parameter
 
-#### 🔹 Pfad-Parameter
+| Name     | Typ   | Beschreibung                                                   |
+|----------|-------|----------------------------------------------------------------|
+| mediaId  | Long  | Die ID des Media-Objekts, das kommentiert oder geliked wird    |
 
-| Name     | Typ  | Beschreibung                                                   |
-|----------|------|----------------------------------------------------------------|
-| `mediaId`  | Long | Die ID des Media-Objekts, das kommentiert oder geliked wird   |
-
-#### 🔹 Request Body Beispiel
+#### Request Body
 
 ```json
 {
@@ -269,7 +351,7 @@ Erstellt eine neue Reaktion (z. B. Kommentar oder Like) auf ein Media.
 }
 ```
 
-#### 🔹 Antwort Beispiel
+#### Response (200 OK)
 
 ```json
 {
@@ -280,8 +362,6 @@ Erstellt eine neue Reaktion (z. B. Kommentar oder Like) auf ein Media.
 }
 ```
 
-#### 🔹 Mögliche Statuscodes
-
 | Statuscode        | Bedeutung                             |
 |-------------------|----------------------------------------|
 | `200 OK`          | Reaktion wurde erfolgreich erstellt     |
@@ -289,18 +369,16 @@ Erstellt eine neue Reaktion (z. B. Kommentar oder Like) auf ein Media.
 
 ---
 
-### 2. Antwort auf eine Reaktion erstellen
+### 2. POST `/api/reactions/{reactionId}/reply`  
+Antwortet auf eine bestehende Reaktion (z. B. verschachtelte Kommentare).
 
-**POST** `/api/reactions/{reactionId}/reply`  
-Antwortet auf eine bestehende Reaktion (z. B. ein verschachtelter Kommentar).
+#### Pfad-Parameter
 
-#### 🔹 Pfad-Parameter
+| Name        | Typ   | Beschreibung                                     |
+|-------------|-------|--------------------------------------------------|
+| reactionId  | Long  | Die ID der Reaktion, auf die geantwortet wird    |
 
-| Name        | Typ  | Beschreibung                                     |
-|-------------|------|--------------------------------------------------|
-| `reactionId` | Long | Die ID der Reaktion, auf die geantwortet wird   |
-
-#### 🔹 Request Body Beispiel
+#### Request Body
 
 ```json
 {
@@ -309,7 +387,7 @@ Antwortet auf eine bestehende Reaktion (z. B. ein verschachtelter Kommentar).
 }
 ```
 
-#### 🔹 Antwort Beispiel
+#### Response (200 OK)
 
 ```json
 {
@@ -319,8 +397,6 @@ Antwortet auf eine bestehende Reaktion (z. B. ein verschachtelter Kommentar).
   "authorName": "vincent"
 }
 ```
-
-#### 🔹 Mögliche Statuscodes
 
 | Statuscode        | Bedeutung                              |
 |-------------------|-----------------------------------------|
@@ -329,18 +405,16 @@ Antwortet auf eine bestehende Reaktion (z. B. ein verschachtelter Kommentar).
 
 ---
 
-### 3. Details zu einer Reaktion holen
-
-**GET** `/api/reactions/{id}`  
+### 3. GET `/api/reactions/{id}`  
 Gibt die Details einer einzelnen Reaktion zurück.
 
-#### 🔹 Pfad-Parameter
+#### Pfad-Parameter
 
-| Name | Typ  | Beschreibung                       |
-|------|------|------------------------------------|
-| `id` | Long | Die ID der Reaktion, die geladen werden soll |
+| Name | Typ   | Beschreibung                       |
+|------|-------|------------------------------------|
+| id   | Long  | Die ID der Reaktion, die geladen wird |
 
-#### 🔹 Antwort Beispiel
+#### Response (200 OK)
 
 ```json
 {
@@ -351,22 +425,19 @@ Gibt die Details einer einzelnen Reaktion zurück.
 }
 ```
 
-#### 🔹 Mögliche Statuscodes
-
 | Statuscode      | Bedeutung                    |
 |-----------------|------------------------------|
 | `200 OK`        | Reaktion erfolgreich gefunden |
-| `404 Not Found` | Keine Reaktion mit dieser ID gefunden |
+| `404 Not Found` | Keine Reaktion gefunden      |
 
 ---
 
 ### ℹ️ Hinweise
 
-- `type` kann z. B. `"comment"` oder `"like"` sein.
-- Alle Reaktionen werden automatisch mit dem eingeloggten Benutzer (`@AuthenticationPrincipal`) verknüpft.
-- Durch Verwendung eines `ReactionDto` vermeidest du LazyLoading-Probleme beim Serialisieren.
-- Wenn du verschachtelte Reaktionen (Replies von Replies) brauchst, kann `ReactionDto` rekursiv erweitert werden.
-
-
-
-
+- `type` kann z. B. `"comment"` oder `"like"` sein.
+- Alle Endpunkte, die den eingeloggten Benutzer benötigen, erwarten den JWT im Header:  
+  ```
+  Authorization: Bearer <dein-token>
+  ```
+- DTOs (z. B. `ReactionDto`) verhindern LazyInitializationExceptions beim Serialisieren.
+- Verschachtelte Replies können durch rekursive DTO-Felder ergänzt werden.
