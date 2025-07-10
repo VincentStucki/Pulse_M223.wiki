@@ -45,5 +45,8 @@ Given | Eine Testdatenbank mit leerem mediaRepository, ein gespeicherter User
 When | Ein POST-Request an /api/media mit gültigem JSON wird ausgeführt
 Then | Das Media-Objekt wird gespeichert und kann über das Repository gefunden werden
 
+# End-To-End Test
+<img width="211" alt="image" src="https://github.com/user-attachments/assets/bb1223ce-69b2-4302-9043-d044bcbd2c89" />
+
 
 
