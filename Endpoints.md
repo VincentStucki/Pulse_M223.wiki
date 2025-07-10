@@ -17,6 +17,144 @@
 
 ---
 
+## 🔐 AUTHENTIFIZIERUNG (`/auth`)
+
+### POST `/auth/signup`
+Registriert einen neuen Benutzer.
+
+**Body**
+```json
+{
+  "email": "test@example.com",
+  "password": "securepassword"
+}
+```
+
+**Response**
+```json
+{
+  "id": 1,
+  "email": "test@example.com",
+  "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6..."
+}
+```
+
+---
+
+### POST `/auth/signin`
+Authentifiziert den Benutzer.
+
+**Body**
+```json
+{
+  "email": "test@example.com",
+  "password": "securepassword"
+}
+```
+
+**Response**
+```json
+{
+  "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6...",
+  "expiresIn": 3600000
+}
+```
+
+---
+
+## 👤 USER (`/api/users`)
+
+### GET `/api/users/{id}`
+Gibt das Profil eines Benutzers zurück.
+
+**Response**
+```json
+{
+  "id": 1,
+  "name": "Alice",
+  "email": "alice@example.com"
+}
+```
+
+### GET `/api/users/{id}/media`
+Listet alle Medien eines Benutzers auf.
+
+**Response**
+```json
+[
+  {
+    "id": 5,
+    "type": "post",
+    "content": "Hello World!",
+    "creator": {
+      "id": 1,
+      "name": "Alice",
+      "email": "alice@example.com"
+    }
+  }
+]
+```
+
+---
+
+## 📝 MEDIA (`/api/media`)
+
+> 🔐 Authentifizierung erforderlich (JWT)
+
+### POST `/api/media`
+Erstellt ein neues Medium für den eingeloggten Benutzer.
+
+**Header**
+```
+Authorization: Bearer <JWT>
+```
+
+**Body**
+```json
+{
+  "type": "post",
+  "content": "This is my new post"
+}
+```
+
+### GET `/api/media/{id}`
+Gibt ein einzelnes Medium zurück.
+
+### PUT `/api/media/{id}`
+Aktualisiert ein Medium (nur vom Ersteller erlaubt).
+
+### DELETE `/api/media/{id}`
+Löscht ein Medium (nur vom Ersteller erlaubt).
+
+---
+
+## 👤 GET `/api/me`
+
+Gibt die Informationen des aktuell eingeloggten Users zurück.
+
+**Header**
+```
+Authorization: Bearer <JWT>
+```
+
+**Response**
+```json
+{
+  "id": 1,
+  "name": "Alice",
+  "email": "alice@example.com"
+}
+```
+
+---
+
+## ℹ️ Hinweis
+- JWT Token muss in der Header-Zeile `Authorization` gesendet werden:
+  ```
+  Authorization: Bearer <dein_token>
+  ```
+
+
 ## Follow API
 
 ### 1. Folge einem Benutzer
