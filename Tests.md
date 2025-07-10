@@ -36,3 +36,14 @@ testReplyToReaction_notFound | ungültige parentId, Reaction, User | Rückgabe: 
 testFindById_existingReaction | gültige reactionId | Gibt Optional<Reaction> zurück
 testFindById_notFound | ungültige reactionId | Gibt Optional.empty() zurück
 
+---
+
+# Integrationstest
+Phase | Inhalt
+-- | --
+Given | Eine Testdatenbank mit leerem mediaRepository, ein gespeicherter User
+When | Ein POST-Request an /api/media mit gültigem JSON wird ausgeführt
+Then | Das Media-Objekt wird gespeichert und kann über das Repository gefunden werden
+
+
+
